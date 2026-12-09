@@ -1,0 +1,50 @@
+/* ===== Reset básico ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== Tokens del sistema de diseño ===== */
+:root {
+  --color-bg: #0F1720;
+  --color-surface: #1A2535;
+  --color-footer: #131D2A;
+  --color-accent: #FFB347;
+  --color-text: #FFFFFF;
+  --color-muted: #94A3B8;
+  --color-on-accent: #0F1720;
+  --color-error: #FF6B6B;
+
+  --font-family: "Poppins", sans-serif;
+
+  --radius-pill: 999px;
+  --radius-card: 20px;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-weight: 400;
+}
