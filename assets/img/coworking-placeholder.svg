@@ -1,9 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-label="Ilustración de dos personas trabajando en un espacio de coworking">
   <rect width="480" height="360" rx="20" fill="#1A2535"/>
-  <rect x="60" y="220" width="360" height="12" fill="#FFB347"/>
-  <rect x="90" y="140" width="100" height="80" rx="8" fill="#0F1720"/>
-  <rect x="290" y="140" width="100" height="80" rx="8" fill="#0F1720"/>
-  <circle cx="140" cy="190" r="20" fill="#5B8DEF"/>
-  <circle cx="340" cy="190" r="20" fill="#E06C9F"/>
-  <path d="M220 100 q20 -40 40 0 q20 -40 40 0 l-10 60 h-60 z" fill="#3C7A5A"/>
+
+  <!-- ventana de fondo -->
+  <rect x="40" y="36" width="130" height="90" rx="10" fill="#0F1720"/>
+  <line x1="105" y1="36" x2="105" y2="126" stroke="#2A3A52" stroke-width="3"/>
+  <line x1="40" y1="81" x2="170" y2="81" stroke="#2A3A52" stroke-width="3"/>
+
+  <!-- planta -->
+  <rect x="400" y="240" width="34" height="46" rx="6" fill="#0F1720"/>
+  <path d="M417 240 C400 220 400 190 417 170 C434 190 434 220 417 240 Z" fill="#94A3B8" opacity="0.35"/>
+  <path d="M417 240 C404 226 404 204 417 188 C430 204 430 226 417 240 Z" fill="#94A3B8" opacity="0.55"/>
+
+  <!-- mesa compartida -->
+  <rect x="60" y="246" width="360" height="10" rx="5" fill="#FFB347"/>
+  <rect x="80" y="256" width="6" height="40" fill="#0F1720"/>
+  <rect x="394" y="256" width="6" height="40" fill="#0F1720"/>
+
+  <!-- persona 1: laptop + silueta -->
+  <rect x="120" y="222" width="70" height="26" rx="4" fill="#0F1720"/>
+  <rect x="128" y="214" width="54" height="34" rx="4" fill="#0F1720"/>
+  <rect x="133" y="219" width="44" height="22" rx="2" fill="#FFB347" opacity="0.85"/>
+  <circle cx="155" cy="150" r="22" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M118 212 C118 178 134 160 155 160 C176 160 192 178 192 212 Z" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- persona 2: laptop + silueta -->
+  <rect x="290" y="222" width="70" height="26" rx="4" fill="#0F1720"/>
+  <rect x="298" y="214" width="54" height="34" rx="4" fill="#0F1720"/>
+  <rect x="303" y="219" width="44" height="22" rx="2" fill="#FFB347" opacity="0.85"/>
+  <circle cx="325" cy="150" r="22" fill="#94A3B8"/>
+  <path d="M288 212 C288 178 304 160 325 160 C346 160 362 178 362 212 Z" fill="#94A3B8"/>
 </svg>
