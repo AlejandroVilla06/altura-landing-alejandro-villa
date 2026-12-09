@@ -119,7 +119,9 @@ body {
 /* ===== Header ===== */
 .site-header {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem 1.5rem;
 }
@@ -135,10 +137,46 @@ body {
   font-size: 0.85em;
 }
 
+/* Botón hamburguesa: checkbox + label, sin JavaScript */
+.menu-toggle-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+}
+
+.menu-toggle-label span:not(.visually-hidden) {
+  display: block;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+}
+
+.menu-toggle-input:focus-visible + .menu-toggle-label {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.main-nav {
+  display: none;
+  flex-basis: 100%;
+  order: 3;
+}
+
+.menu-toggle-input:checked ~ .main-nav {
+  display: block;
+}
+
 .main-nav .nav-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
 }
 
 .main-nav a {
@@ -221,26 +259,26 @@ body {
 }
 
 /* ===== Nosotros ===== */
-#about {
+.section-about {
   padding: 3rem 1.5rem;
 }
 
-#about p {
+.section-about p {
   color: var(--color-muted);
   margin-top: 0.75rem;
 }
 
-#about img {
+.section-about img {
   margin-top: 2rem;
   border-radius: var(--radius-card);
 }
 
 /* ===== Espacios ===== */
-#spaces {
+.section-spaces {
   padding: 3rem 1.5rem;
 }
 
-#spaces > p {
+.section-spaces > p {
   color: var(--color-muted);
   margin-top: 0.75rem;
   margin-bottom: 2rem;
@@ -272,7 +310,7 @@ body {
 }
 
 /* ===== Preguntas frecuentes + Boletín ===== */
-#faq {
+.section-faq {
   padding: 3rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -328,11 +366,11 @@ body {
 }
 
 /* ===== Opiniones ===== */
-#testimonials {
+.section-testimonials {
   padding: 3rem 1.5rem;
 }
 
-#testimonials > h2 {
+.section-testimonials > h2 {
   margin-bottom: 2rem;
 }
 
@@ -424,4 +462,98 @@ body {
 .footer-list a:hover,
 .footer-list a:focus-visible {
   color: var(--color-text);
+}
+
+/* ===== Breakpoint: tablet (768px) ===== */
+@media (min-width: 768px) {
+  .menu-toggle-label {
+    display: none;
+  }
+
+  .main-nav {
+    display: block;
+    flex-basis: auto;
+    order: 2;
+  }
+
+  .main-nav .nav-list {
+    flex-direction: row;
+    gap: 1.75rem;
+    padding-top: 0;
+  }
+
+  .section-about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .section-about > p,
+  .section-about > h2,
+  .section-about > a {
+    grid-column: 1;
+  }
+
+  .section-about img {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-top: 0;
+  }
+
+  .section-spaces {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 3rem;
+  }
+
+  .section-spaces > p,
+  .section-spaces > h2 {
+    grid-column: 1;
+  }
+
+  .spaces-list {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  .section-faq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 3rem;
+  }
+
+  .testimonial-track {
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+
+  .testimonial-card {
+    flex: 1 1 0;
+    scroll-snap-align: none;
+  }
+
+  .testimonial-dots {
+    display: none;
+  }
+}
+
+/* ===== Breakpoint: escritorio (1024px) ===== */
+@media (min-width: 1024px) {
+  .site-header,
+  .hero,
+  .section-about,
+  .section-spaces,
+  .section-faq,
+  .section-testimonials {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 3rem;
+  }
+
+  .hero-text {
+    font-size: 1.125rem;
+  }
 }
